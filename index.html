@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Registration System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg">
+    <div class="card">
+      <header class="card-header">
+        <h1>Student Registration System</h1>
+      </header>
+
+      <main class="card-body">
+        <!-- LEFT: Form -->
+        <section class="left-col">
+          <form id="studentForm" autocomplete="off">
+            <label>Student Name
+              <input id="name" type="text" required />
+            </label>
+
+            <label>Student ID
+              <input id="studentId" type="text" required />
+            </label>
+
+            <label>Class
+              <input id="className" type="text" required />
+            </label>
+
+            <label>Roll No
+              <input id="roll" type="text" required />
+            </label>
+
+            <div class="form-actions">
+              <button id="submitBtn" type="submit">Add</button>
+              <button id="cancelBtn" type="button" style="display:none;">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- RIGHT: Table -->
+        <section class="right-col">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>ID</th>
+                  <th>Class</th>
+                  <th>Roll</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="card-footer">
+        <small>Saved in browser localStorage</small>
+      </footer>
+    </div>
+  </div>
+
+  <!--JS tag must be here--> 
+  <script src="app.js"></script>
+</body>
+</html>
