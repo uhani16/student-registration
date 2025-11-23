@@ -1,0 +1,102 @@
+/* page background */
+:root{
+  --card-bg: rgba(255,255,255,0.85);
+  --accent: #2f8f6a;
+  --muted: #6b7280;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: radial-gradient(circle at 10% 20%, #ffd6e0 0%, #fff1b6 25%, #c7ffd7 55%, #dff4ff 85%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* card positioned near top, like your sample */
+  padding: 36px 20px;
+}
+
+/* page wrapper to center the card */
+.page-bg { width: 100%; display:flex; justify-content:center; }
+
+/* card (the main white box) */
+.card {
+  width: 95%;
+  max-width: 1100px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* header */
+.card-header{ background: linear-gradient(90deg,#f2f9e6,#e8f8ff); padding:18px 28px; text-align:center }
+.card-header h1{ margin:0; font-size:26px; color:#123; }
+
+/* body: split into two columns */
+.card-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 20px;
+  align-items:start;
+}
+
+/* left column (form) */
+.left-col { padding: 12px; }
+.left-col form { display: grid; gap:12px; }
+.left-col label { display:flex; flex-direction:column; font-size:14px; color:#333; }
+.left-col input{
+  padding:10px 12px;
+  margin-top:8px;
+  border-radius:8px;
+  border:1px solid #cfcfcf;
+  background: #fff;
+}
+
+/* form actions */
+.form-actions { margin-top:8px; display:flex; gap:10px; }
+.form-actions button{
+  padding:10px 16px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  background:#111827;
+  color:#fff;
+}
+
+/* right column (table) */
+.right-col { padding: 12px; }
+.table-wrapper{
+  background: linear-gradient(90deg,#dff7e6,#e7ffef 50%, #e9fcec);
+  border-radius:8px;
+  padding:10px;
+  max-height: 330px; /* important: scroll area when many rows */
+  overflow-y:auto;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.02);
+}
+
+/* table styling */
+table { width:100%; border-collapse: collapse; min-width:600px; }
+thead th{
+  position: sticky; top: 0; /* keep header visible while scrolling */
+  background: rgba(255,255,255,0.6);
+  padding:12px; text-align:center; font-weight:600; color:#0b3;
+}
+td { padding:10px; text-align:center; border-bottom:1px solid rgba(0,0,0,0.06); font-size:14px; }
+
+/* action buttons */
+.action-btn { padding:6px 8px; margin:0 4px; border-radius:6px; border:none; cursor:pointer; color:#fff }
+.edit-btn { background:#0b8; }
+.delete-btn { background:#e74c3c }
+
+/* footer */
+.card-footer { padding:8px 18px; text-align:right; color:var(--muted); font-size:12px }
+
+/* responsive */
+@media (max-width:900px) {
+  .card-body{ grid-template-columns: 1fr; }
+  table{ min-width:100% }
+  .table-wrapper{ max-height:280px }
+}
